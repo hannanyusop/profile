@@ -6,339 +6,244 @@ import { experience } from '@/data/experience';
 import { services } from '@/data/services';
 import { industries } from '@/data/industries';
 
-const title = 'Hannan Yusop | Senior Full Stack Developer';
+const title = 'Hannan Yusop | Resume';
 const description =
-  'Portfolio of Hannan Yusop, Senior Full Stack Developer building enterprise web applications, mobile apps, backend systems, AI integrations, and cloud infrastructure.';
+  'Resume of Hannan Yusop, Senior Full Stack Developer with 8+ years of experience building enterprise software solutions.';
 
-const primaryStack = [
-  'Laravel',
-  'Node.js',
-  '.NET',
-  'React',
-  'Next.js',
-  'TypeScript',
-  'Flutter',
-  'PostgreSQL',
-  'Docker',
-  'Google Cloud',
+const contactLinks = [
+  { label: profile.location, href: null },
+  { label: profile.email, href: `mailto:${profile.email}` },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'GitHub', href: profile.github },
 ];
 
-const pageStats = [
-  { value: profile.experience, label: 'Years delivering systems' },
-  { value: services.length.toString(), label: 'Core capability areas' },
-  { value: industries.length.toString(), label: 'Industry domains' },
-  { value: experience.length.toString(), label: 'Selected delivery tracks' },
-];
-
-const deliveryModel = [
-  {
-    label: 'Discover',
-    text: 'Clarify users, workflows, rules, and business constraints before code starts.',
-  },
-  {
-    label: 'Design',
-    text: 'Shape system boundaries, data flow, APIs, permissions, and delivery phases.',
-  },
-  {
-    label: 'Build',
-    text: 'Implement full-stack features, integrations, automation, dashboards, and mobile apps.',
-  },
-  {
-    label: 'Operate',
-    text: 'Deploy, monitor, maintain, refine, and keep business-critical systems moving.',
-  },
+const resumeStats = [
+  { value: profile.experience, label: 'Years Experience' },
+  { value: '8', label: 'Business Domains' },
+  { value: 'Full Cycle', label: 'Delivery Coverage' },
 ];
 
 const focusAreas = [
   'Enterprise web applications',
   'Backend APIs and integrations',
-  'AI-assisted workflows',
+  'AI integration and automation',
+  'Solution architecture and system design',
+  '.NET backend development',
   'Mobile workforce applications',
   'Cloud deployment and maintenance',
-  'System modernization',
 ];
-
-const capabilityLabels: Record<string, string> = {
-  Globe: 'Web',
-  Smartphone: 'Mobile',
-  Server: 'API',
-  Network: 'Architecture',
-  Brain: 'AI',
-  Zap: 'Integration',
-  Cloud: 'Cloud',
-  Lightbulb: 'Advisory',
-};
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="min-h-screen bg-[#f6f7f1] text-[#20231f]">
-    <section class="relative overflow-hidden border-b border-[#d8ded0]">
-      <div class="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(90deg,rgba(20,111,92,0.12),rgba(210,124,42,0.12),transparent)]" aria-hidden="true"></div>
+  <section class="resume-shell min-h-screen overflow-hidden bg-[#eef2f3] text-[#101419]">
+    <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <header class="relative overflow-hidden rounded-[1.75rem] bg-[#101419] text-white shadow-[0_28px_90px_rgba(16,20,25,0.22)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(20,184,166,0.24),transparent_32%),radial-gradient(circle_at_82%_4%,rgba(96,165,250,0.22),transparent_28%)]" aria-hidden="true"></div>
+        <div class="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.72fr_0.28fr] lg:p-10">
+          <div class="flex flex-col justify-between">
+            <div>
+              <p class="mb-5 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan-100">
+                Senior Engineering Profile
+              </p>
+              <h1 class="max-w-3xl text-5xl font-bold leading-[0.92] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
+                {profile.name}
+              </h1>
+              <p class="mt-5 text-2xl font-bold tracking-[-0.03em] text-cyan-200">
+                {profile.title}
+              </p>
+              <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+                {profile.subheadline}
+              </p>
+            </div>
 
-      <div class="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-        <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-          <div>
-            <p class="inline-flex rounded-full border border-[#cfd8c7] bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#146f5c]">
-              Independent software delivery partner
-            </p>
-
-            <h1 class="mt-7 max-w-4xl text-5xl font-bold leading-[0.94] tracking-[-0.05em] text-[#20231f] sm:text-6xl lg:text-8xl">
-              {profile.name}
-            </h1>
-
-            <p class="mt-5 max-w-3xl text-2xl font-semibold leading-tight tracking-[-0.03em] text-[#146f5c] sm:text-3xl">
-              {profile.title}
-            </p>
-
-            <p class="mt-6 max-w-3xl text-lg leading-8 text-[#5c6258]">
-              {profile.subheadline}
-            </p>
-
-            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={`mailto:${profile.email}`}
-                class="inline-flex items-center justify-center rounded-md bg-[#20231f] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#146f5c]"
-              >
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} class="rounded-full bg-white px-5 py-3 text-sm font-bold text-[#101419] shadow-lg shadow-black/20 transition hover:bg-cyan-100">
                 Start a conversation
               </a>
-              <a
-                href="#work"
-                class="inline-flex items-center justify-center rounded-md border border-[#bfc8b7] bg-white/70 px-5 py-3 text-sm font-bold text-[#20231f] transition hover:border-[#146f5c] hover:text-[#146f5c]"
-              >
-                View delivery work
+              <a href="#experience" class="rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:border-cyan-200 hover:text-cyan-100">
+                View experience
               </a>
+            </div>
+
+            <div class="mt-10 grid gap-3 sm:grid-cols-3">
+              {
+                resumeStats.map((stat) => (
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur">
+                    <p class="text-3xl font-bold tracking-[-0.05em] text-white">{stat.value}</p>
+                    <p class="mt-1 text-sm font-semibold text-slate-300">{stat.label}</p>
+                  </div>
+                ))
+              }
             </div>
           </div>
 
-          <aside class="border border-[#cfd8c7] bg-[#fbfcf7] p-5 shadow-[0_24px_80px_rgba(32,35,31,0.08)] sm:p-7">
-            <div class="flex items-start justify-between gap-5 border-b border-[#d8ded0] pb-5">
-              <div>
-                <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#7b8177]">Operating model</p>
-                <h2 class="mt-2 text-2xl font-bold tracking-[-0.04em] text-[#20231f]">
-                  From requirements to reliable production systems.
-                </h2>
-              </div>
-              <span class="rounded-full bg-[#d27c2a] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white">
-                8+ yrs
-              </span>
+          <aside class="flex flex-col items-center justify-center gap-6 lg:items-end">
+            <div class="relative h-56 w-56 overflow-hidden rounded-full border-4 border-white/15 bg-slate-900 shadow-[0_24px_70px_rgba(0,0,0,0.36)] sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+              <img
+                src="/image/profile.JPG"
+                alt={profile.name}
+                class="h-full w-full object-cover object-center"
+              />
             </div>
 
-            <div class="mt-6 grid gap-3">
+            <address class="w-full not-italic lg:max-w-xs">
+              <p class="mb-3 text-center text-xs font-bold uppercase tracking-[0.22em] text-slate-400 lg:text-right">
+                Contact Details
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 lg:justify-end">
+                {
+                  contactLinks.map((item) =>
+                    item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        class="resume-chip"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span class="resume-chip">
+                        {item.label}
+                      </span>
+                    )
+                  )
+                }
+              </div>
+            </address>
+          </aside>
+        </div>
+      </header>
+
+      <main class="mt-6 grid gap-6 lg:grid-cols-[0.36fr_0.64fr]">
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <section id="summary" class="resume-card">
+            <p class="section-kicker">Profile</p>
+            <h2 class="section-title">Builder of business-critical systems</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              {profile.bio}
+            </p>
+          </section>
+
+          <section id="education" class="resume-card">
+            <p class="section-kicker">Education</p>
+            <h2 class="section-title">Academic Qualification</h2>
+            <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <h3 class="text-base font-bold leading-6 text-[#101419]">
+                Bachelor of Computer Science (Software Development) with Honours
+              </h3>
+              <p class="mt-2 text-sm font-semibold text-cyan-700">
+                Universiti Teknikal Malaysia Melaka (UTeM)
+              </p>
+            </div>
+          </section>
+
+          <section id="skills" class="resume-card">
+            <p class="section-kicker">Skills</p>
+            <h2 class="section-title">Technical Stack</h2>
+            <div class="mt-5 space-y-5">
               {
-                deliveryModel.map((item, index) => (
-                  <div class="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-[#e4e8df] pb-4 last:border-0 last:pb-0">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#edf4ec] text-sm font-bold text-[#146f5c]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h3 class="text-sm font-bold uppercase tracking-[0.12em] text-[#20231f]">{item.label}</h3>
-                      <p class="mt-1 text-sm leading-6 text-[#666c62]">{item.text}</p>
+                skills.map((skill) => (
+                  <div>
+                    <h3 class="text-sm font-bold text-[#101419]">{skill.category}</h3>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      {skill.technologies.map((tech) => (
+                        <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">
+                          {tech}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 ))
               }
             </div>
+          </section>
 
-            <div class="mt-6 flex flex-wrap gap-2">
-              {primaryStack.map((tech) => <span class="rounded-full bg-[#edf0e8] px-3 py-1 text-xs font-bold text-[#4b5148]">{tech}</span>)}
-            </div>
-          </aside>
-        </div>
+          <section class="resume-card">
+            <p class="section-kicker">Focus</p>
+            <h2 class="section-title">Core Strengths</h2>
+            <ul class="mt-5 space-y-3">
+              {
+                focusAreas.map((area) => (
+                  <li class="flex gap-3 text-sm leading-6 text-slate-600">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span>
+                    <span>{area}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </aside>
 
-        <div class="mt-12 grid gap-px overflow-hidden border border-[#d8ded0] bg-[#d8ded0] sm:grid-cols-2 lg:grid-cols-4">
-          {
-            pageStats.map((stat) => (
-              <div class="bg-[#fbfcf7] p-5 sm:p-6">
-                <p class="text-4xl font-bold tracking-[-0.05em] text-[#20231f]">{stat.value}</p>
-                <p class="mt-2 text-sm font-semibold text-[#666c62]">{stat.label}</p>
+        <div class="space-y-6">
+          <section id="experience" class="resume-card">
+            <div class="mb-7 flex flex-col gap-2 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="section-kicker">Experience</p>
+                <h2 class="section-title">Selected Experience & Delivery</h2>
               </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="profile" class="border-b border-[#d8ded0] bg-[#fbfcf7]">
-      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.42fr_0.58fr] lg:px-10 lg:py-24">
-        <div>
-          <p class="section-kicker">Profile</p>
-          <h2 class="section-title">Software delivery across the full system lifecycle.</h2>
-        </div>
-
-        <div class="grid gap-8">
-          <p class="text-xl leading-9 tracking-[-0.02em] text-[#4b5148]">
-            {profile.bio}
-          </p>
-
-          <div class="grid gap-px overflow-hidden border border-[#d8ded0] bg-[#d8ded0] sm:grid-cols-2">
-            <div class="bg-[#f6f7f1] p-5">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#7b8177]">Location</p>
-              <p class="mt-2 font-bold text-[#20231f]">{profile.location}</p>
+              <p class="text-sm font-semibold text-slate-500">Malaysia / Remote</p>
             </div>
-            <div class="bg-[#f6f7f1] p-5">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#7b8177]">Availability</p>
-              <p class="mt-2 font-bold text-[#20231f]">Remote, consulting, freelance</p>
+
+            <div class="space-y-7">
+              {
+                experience.map((item, index) => (
+                  <article class="grid gap-4 border-b border-slate-100 pb-7 last:border-b-0 last:pb-0 sm:grid-cols-[0.18fr_0.82fr]">
+                    <div>
+                      <p class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cyan-50 text-sm font-bold text-cyan-700">
+                        {String(index + 1).padStart(2, '0')}
+                      </p>
+                    </div>
+                    <div>
+                      <h3 class="text-xl font-bold tracking-[-0.03em] text-[#101419]">{item.title}</h3>
+                      <p class="mt-1 text-sm font-semibold text-cyan-700">{item.description}</p>
+                      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                        {
+                          item.contributions.map((contribution) => (
+                            <li class="flex gap-2 text-sm leading-6 text-slate-600">
+                              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true"></span>
+                              <span>{contribution}</span>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </div>
+                  </article>
+                ))
+              }
             </div>
-          </div>
+          </section>
+
+          <section id="services" class="resume-card">
+            <p class="section-kicker">Services</p>
+            <h2 class="section-title">Professional Capabilities</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              {
+                services.map((service) => (
+                  <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-cyan-300 hover:bg-white">
+                    <h3 class="font-bold tracking-[-0.02em] text-[#101419]">{service.title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <section id="industries" class="resume-card">
+            <p class="section-kicker">Industries</p>
+            <h2 class="section-title">Domain Experience</h2>
+            <div class="mt-6 flex flex-wrap gap-2">
+              {
+                industries.map((industry) => (
+                  <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600">
+                    {industry.title}
+                  </span>
+                ))
+              }
+            </div>
+          </section>
         </div>
-      </div>
-    </section>
-
-    <section id="services" class="border-b border-[#d8ded0]">
-      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
-        <div class="max-w-3xl">
-          <p class="section-kicker">Capabilities</p>
-          <h2 class="section-title">Practical engineering services for business systems.</h2>
-        </div>
-
-        <div class="mt-10 grid gap-px overflow-hidden border border-[#d8ded0] bg-[#d8ded0] md:grid-cols-2 xl:grid-cols-4">
-          {
-            services.map((service) => (
-              <article class="bg-[#fbfcf7] p-6 transition hover:bg-white">
-                <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#146f5c]">
-                  {capabilityLabels[service.icon] ?? 'Service'}
-                </p>
-                <h3 class="mt-4 text-xl font-bold tracking-[-0.03em] text-[#20231f]">{service.title}</h3>
-                <p class="mt-3 text-sm leading-7 text-[#666c62]">{service.description}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="border-b border-[#d8ded0] bg-[#20231f] text-white">
-      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
-        <div class="grid gap-8 lg:grid-cols-[0.38fr_0.62fr]">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd0bf]">Selected work</p>
-            <h2 class="mt-3 text-4xl font-bold leading-tight tracking-[-0.05em] sm:text-5xl">
-              Delivery experience shaped around complex operations.
-            </h2>
-          </div>
-
-          <div class="space-y-4">
-            {
-              experience.map((item, index) => (
-                <article class="grid gap-5 border border-white/10 bg-white/[0.04] p-5 sm:grid-cols-[4rem_1fr] sm:p-6">
-                  <p class="text-3xl font-bold tracking-[-0.05em] text-[#d27c2a]">{String(index + 1).padStart(2, '0')}</p>
-                  <div>
-                    <h3 class="text-2xl font-bold tracking-[-0.04em]">{item.title}</h3>
-                    <p class="mt-2 text-sm font-semibold text-[#9fd0bf]">{item.description}</p>
-                    <ul class="mt-5 grid gap-2 sm:grid-cols-2">
-                      {
-                        item.contributions.map((contribution) => (
-                          <li class="flex gap-3 text-sm leading-6 text-white/72">
-                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d27c2a]" aria-hidden="true"></span>
-                            <span>{contribution}</span>
-                          </li>
-                        ))
-                      }
-                    </ul>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="stack" class="border-b border-[#d8ded0] bg-[#fbfcf7]">
-      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.34fr_0.66fr] lg:px-10 lg:py-24">
-        <div>
-          <p class="section-kicker">Technical stack</p>
-          <h2 class="section-title">Tools selected for maintainable systems.</h2>
-          <ul class="mt-8 grid gap-3">
-            {
-              focusAreas.map((area) => (
-                <li class="flex gap-3 text-sm font-semibold text-[#4b5148]">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d27c2a]" aria-hidden="true"></span>
-                  <span>{area}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div class="grid gap-px overflow-hidden border border-[#d8ded0] bg-[#d8ded0] md:grid-cols-2">
-          {
-            skills.map((skill) => (
-              <article class="bg-[#f6f7f1] p-6">
-                <h3 class="text-lg font-bold tracking-[-0.03em] text-[#20231f]">{skill.category}</h3>
-                <div class="mt-4 flex flex-wrap gap-2">
-                  {
-                    skill.technologies.map((tech) => (
-                      <span class="rounded-full border border-[#cfd8c7] bg-white px-3 py-1 text-xs font-bold text-[#4b5148]">{tech}</span>
-                    ))
-                  }
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="industries" class="border-b border-[#d8ded0]">
-      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
-        <div class="max-w-3xl">
-          <p class="section-kicker">Industries</p>
-          <h2 class="section-title">Business domains with real operational constraints.</h2>
-        </div>
-
-        <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {
-            industries.map((industry) => (
-              <article class="border-l-4 border-[#146f5c] bg-[#fbfcf7] p-5">
-                <h3 class="font-bold tracking-[-0.02em] text-[#20231f]">{industry.title}</h3>
-                <p class="mt-2 text-sm leading-6 text-[#666c62]">{industry.description}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="bg-[#fbfcf7]">
-      <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
-        <div class="grid gap-8 border border-[#cfd8c7] bg-[#20231f] p-6 text-white sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#9fd0bf]">Contact</p>
-            <h2 class="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.05em] sm:text-5xl">
-              Need a system designed, rebuilt, integrated, or maintained?
-            </h2>
-            <p class="mt-5 max-w-2xl text-base leading-8 text-white/70">
-              Based in {profile.location}. Available for remote collaboration, technical consulting, and enterprise software development.
-            </p>
-          </div>
-
-          <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a
-              href={`mailto:${profile.email}`}
-              class="inline-flex items-center justify-center rounded-md bg-white px-5 py-3 text-sm font-bold text-[#20231f] transition hover:bg-[#9fd0bf]"
-            >
-              Email Hannan
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-md border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:border-[#9fd0bf] hover:text-[#9fd0bf]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-md border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:border-[#9fd0bf] hover:text-[#9fd0bf]"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+      </main>
+    </div>
   </section>
 </BaseLayout>
