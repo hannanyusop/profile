@@ -1,0 +1,27 @@
+---
+import Container from '../common/Container.astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import ExperienceCard from '../cards/ExperienceCard.astro';
+import { experience } from '@/data/experience';
+---
+
+<section id="experience" class="py-20 md:py-32 bg-gradient-to-b from-black to-zinc-900 relative">
+  <Container size="lg">
+    <SectionHeader
+      title="Professional Experience"
+      description="Selected highlights from my career working with enterprise systems"
+    />
+
+    <div class="grid grid-cols-1 gap-6">
+      {
+        experience.map((exp) => (
+          <ExperienceCard
+            title={exp.title}
+            description={exp.description}
+            contributions={exp.contributions}
+          />
+        ))
+      }
+    </div>
+  </Container>
+</section>

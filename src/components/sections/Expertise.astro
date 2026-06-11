@@ -1,0 +1,19 @@
+---
+import Container from '../common/Container.astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import SkillCard from '../cards/SkillCard.astro';
+import { skills } from '@/data/skills';
+---
+
+<section id="expertise" class="py-20 md:py-32 bg-gradient-to-b from-black to-zinc-900 relative">
+  <Container size="lg">
+    <SectionHeader
+      title="Technical Expertise"
+      description="Proven experience across multiple technology domains and platforms"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {skills.map((skill) => <SkillCard category={skill.category} technologies={skill.technologies} />)}
+    </div>
+  </Container>
+</section>

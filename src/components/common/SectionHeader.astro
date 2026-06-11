@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  class?: string;
+}
+
+const { title, description, class: className } = Astro.props;
+---
+
+<div class={`text-center mb-16 ${className || ''}`}>
+  <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h2>
+  {
+    description && (
+      <p class="text-lg text-zinc-400 max-w-2xl mx-auto">{description}</p>
+    )
+  }
+</div>

@@ -1,0 +1,212 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { profile } from '@/data/profile';
+import { skills } from '@/data/skills';
+import { experience } from '@/data/experience';
+import { services } from '@/data/services';
+import { industries } from '@/data/industries';
+
+const title = 'Hannan Yusop | Resume';
+const description =
+  'Resume of Hannan Yusop, Senior Full Stack Developer with 8+ years of experience building enterprise software solutions.';
+
+const contactLinks = [
+  { label: profile.location, href: null },
+  { label: profile.email, href: `mailto:${profile.email}` },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'GitHub', href: profile.github },
+];
+
+const resumeStats = [
+  { value: profile.experience, label: 'Years Experience' },
+  { value: '8', label: 'Engineering Domains' },
+  { value: '8', label: 'Industry Verticals' },
+];
+
+const focusAreas = [
+  'Enterprise web applications',
+  'Backend APIs and integrations',
+  'AI integration and automation',
+  'Solution architecture and system design',
+  '.NET backend development',
+  'Mobile workforce applications',
+  'Cloud deployment and maintenance',
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="resume-shell min-h-screen bg-slate-50 text-slate-950">
+    <div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <header class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <div class="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
+          <div>
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
+              Professional Resume
+            </p>
+            <h1 class="text-5xl font-bold tracking-[-0.05em] text-slate-950 sm:text-6xl lg:text-7xl">
+              {profile.name}
+            </h1>
+            <p class="mt-4 text-2xl font-semibold tracking-[-0.03em] text-blue-900">
+              {profile.title}
+            </p>
+            <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+              {profile.subheadline}
+            </p>
+          </div>
+
+          <address class="not-italic lg:text-right">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
+              Contact Details
+            </p>
+            <div class="flex flex-wrap gap-2 lg:justify-end">
+              {
+                contactLinks.map((item) =>
+                  item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 hover:border-blue-900 hover:text-blue-900"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
+                      {item.label}
+                    </span>
+                  )
+                )
+              }
+            </div>
+          </address>
+        </div>
+
+        <div class="mt-8 grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
+          {
+            resumeStats.map((stat) => (
+              <div>
+                <p class="text-3xl font-bold tracking-[-0.04em] text-blue-900">{stat.value}</p>
+                <p class="mt-1 text-sm font-medium text-slate-500">{stat.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </header>
+
+      <main class="mt-6 grid gap-6 lg:grid-cols-[0.36fr_0.64fr]">
+        <aside class="space-y-6">
+          <section id="summary" class="resume-card">
+            <p class="section-kicker">Profile</p>
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              {profile.bio}
+            </p>
+          </section>
+
+          <section id="skills" class="resume-card">
+            <p class="section-kicker">Skills</p>
+            <h2 class="section-title">Technical Stack</h2>
+            <div class="mt-5 space-y-5">
+              {
+                skills.map((skill) => (
+                  <div>
+                    <h3 class="text-sm font-semibold text-slate-950">{skill.category}</h3>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      {skill.technologies.map((tech) => (
+                        <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <section class="resume-card">
+            <p class="section-kicker">Focus</p>
+            <h2 class="section-title">Core Strengths</h2>
+            <ul class="mt-5 space-y-3">
+              {
+                focusAreas.map((area) => (
+                  <li class="flex gap-3 text-sm leading-6 text-slate-600">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-900" aria-hidden="true"></span>
+                    <span>{area}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </aside>
+
+        <div class="space-y-6">
+          <section id="experience" class="resume-card">
+            <div class="mb-7 flex flex-col gap-2 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="section-kicker">Experience</p>
+                <h2 class="section-title">Selected Experience & Delivery</h2>
+              </div>
+              <p class="text-sm font-medium text-slate-500">Malaysia / Remote</p>
+            </div>
+
+            <div class="space-y-7">
+              {
+                experience.map((item) => (
+                  <article class="grid gap-4 border-b border-slate-100 pb-7 last:border-b-0 last:pb-0 sm:grid-cols-[0.26fr_0.74fr]">
+                    <div>
+                      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Engagement</p>
+                    </div>
+                    <div>
+                      <h3 class="text-xl font-semibold tracking-[-0.03em] text-slate-950">{item.title}</h3>
+                      <p class="mt-1 text-sm font-medium text-blue-900">{item.description}</p>
+                      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                        {
+                          item.contributions.map((contribution) => (
+                            <li class="flex gap-2 text-sm leading-6 text-slate-600">
+                              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true"></span>
+                              <span>{contribution}</span>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <section id="services" class="resume-card">
+            <p class="section-kicker">Services</p>
+            <h2 class="section-title">Professional Capabilities</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              {
+                services.map((service) => (
+                  <article class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <h3 class="font-semibold tracking-[-0.02em] text-slate-950">{service.title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <section id="industries" class="resume-card">
+            <p class="section-kicker">Industries</p>
+            <h2 class="section-title">Domain Experience</h2>
+            <div class="mt-6 flex flex-wrap gap-2">
+              {
+                industries.map((industry) => (
+                  <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600">
+                    {industry.title}
+                  </span>
+                ))
+              }
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+</BaseLayout>

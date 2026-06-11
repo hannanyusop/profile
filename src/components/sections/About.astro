@@ -1,0 +1,53 @@
+---
+import Container from '../common/Container.astro';
+import SectionHeader from '../common/SectionHeader.astro';
+import { profile } from '@/data/profile';
+---
+
+<section id="about" class="py-20 md:py-32 bg-black relative">
+  <Container size="lg">
+    <SectionHeader title="About Me" />
+
+    <div class="max-w-3xl mx-auto">
+      <div
+        class="prose prose-invert max-w-none space-y-6 text-lg text-zinc-400 leading-relaxed"
+      >
+        <p>{profile.bio}</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 mt-8 border-t border-zinc-800">
+          <div>
+            <p class="text-sm uppercase tracking-wide text-zinc-500 mb-2">
+              Location
+            </p>
+            <p class="text-white font-semibold">{profile.location}</p>
+          </div>
+
+          <div>
+            <p class="text-sm uppercase tracking-wide text-zinc-500 mb-2">
+              Availability
+            </p>
+            <p class="text-white font-semibold">
+              Remote, Freelance, Consulting
+            </p>
+          </div>
+
+          <div>
+            <p class="text-sm uppercase tracking-wide text-zinc-500 mb-2">
+              Experience
+            </p>
+            <p class="text-white font-semibold">{profile.experience}+ Years</p>
+          </div>
+
+          <div>
+            <p class="text-sm uppercase tracking-wide text-zinc-500 mb-2">
+              Focus
+            </p>
+            <p class="text-white font-semibold">
+              Enterprise Systems & Solutions
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

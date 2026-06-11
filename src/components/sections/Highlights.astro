@@ -1,0 +1,50 @@
+---
+import Container from '../common/Container.astro';
+---
+
+<section id="highlights" class="py-20 md:py-32 bg-gradient-to-b from-black to-zinc-900 relative overflow-hidden">
+  <!-- Background gradient -->
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-blue-900/10 via-transparent to-purple-900/10 pointer-events-none"
+  ></div>
+
+  <Container size="lg" class="relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <!-- Years of Experience -->
+      <div class="text-center group">
+        <div class="text-5xl md:text-6xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+          8+
+        </div>
+        <p class="text-zinc-400 text-sm uppercase tracking-wide">Years</p>
+        <p class="text-zinc-400 text-xs">Experience</p>
+      </div>
+
+      <!-- Industries -->
+      <div class="text-center group">
+        <div class="text-5xl md:text-6xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+          8+
+        </div>
+        <p class="text-zinc-400 text-sm uppercase tracking-wide">Industries</p>
+        <p class="text-zinc-400 text-xs">Served</p>
+      </div>
+
+      <!-- Full Stack -->
+      <div class="text-center group">
+        <div class="text-5xl md:text-6xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+          100%
+        </div>
+        <p class="text-zinc-400 text-sm uppercase tracking-wide">Full Stack</p>
+        <p class="text-zinc-400 text-xs">Coverage</p>
+      </div>
+
+      <!-- Enterprise Focus -->
+      <div class="text-center group">
+        <div class="text-5xl md:text-6xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+          ∞
+        </div>
+        <p class="text-zinc-400 text-sm uppercase tracking-wide">Scale Ready</p>
+        <p class="text-zinc-400 text-xs">Architecture</p>
+      </div>
+    </div>
+  </Container>
+</section>

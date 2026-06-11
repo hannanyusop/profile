@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    background: #f8fafc;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply text-sm font-medium text-slate-500 hover:text-blue-900;
+  }
+
+  .resume-card {
+    @apply rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7;
+  }
+
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-blue-900;
+  }
+
+  .section-title {
+    @apply mt-2 text-2xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-3xl;
+  }
+}
+
+@layer utilities {
+  .prose {
+    @apply max-w-none;
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 3px;
+}
+
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media print {
+  @page {
+    margin: 0.45in;
+  }
+
+  html,
+  body,
+  .resume-shell {
+    background: #ffffff !important;
+    color: #020617 !important;
+  }
+
+  .resume-card,
+  header,
+  article,
+  section {
+    break-inside: avoid;
+  }
+
+  .resume-card,
+  header {
+    box-shadow: none !important;
+  }
+}

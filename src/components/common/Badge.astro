@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { class: className, variant = 'primary' } = Astro.props;
+
+const variants = {
+  primary: 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
+  secondary: 'bg-zinc-800/50 text-zinc-300 border border-zinc-700',
+};
+---
+
+<span
+  class={`inline-block px-3 py-1 text-sm rounded-full font-medium ${variants[variant]} ${className || ''}`}
+>
+  <slot />
+</span>
